@@ -25,6 +25,7 @@ zstyle ':completion:*' list-colors "${(@s.:.)LS_COLORS}"
 
 # Load aliases
 source $HOME/.config/Scripts/aliasesrc
+source <(fzf --zsh)
 
 autoload -Uz promptinit
 promptinit
