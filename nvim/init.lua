@@ -18,7 +18,16 @@ vim.keymap.set("n", "<leader>wl", "<C-w>l")
 vim.keymap.set("n", "<leader>e", vim.diagnostic.open_float)
 vim.keymap.set("i", "<C-Space>", "<C-x><C-o>", { buffer = bufnr })
 
+-- Only x and X fill the unnamed register. Delete and change commands send their
+-- text to the black-hole register, so p pastes the last x, X, or y.
+for _, lhs in ipairs({ "d", "c", "s", "D", "C", "S" }) do
+    vim.keymap.set({ "n", "x" }, lhs, '"_' .. lhs, { desc = "Do not yank: " .. lhs })
+end
+
 ---
+
+-- Share yanks and cuts with the system clipboard.
+vim.opt.clipboard = "unnamedplus"
 
 vim.opt.guicursor = ""
 
