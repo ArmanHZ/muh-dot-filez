@@ -27,6 +27,8 @@ alias tmux='tmux -f $HOME/.config/Scripts/tmux.conf'
 
 # Use nvim instead of vim
 alias vim='nvim'
+alias vimt='vim $(mktemp)'
+alias scratch='vimt'
 
 # Colored IP
 alias ip='ip --color=auto'
