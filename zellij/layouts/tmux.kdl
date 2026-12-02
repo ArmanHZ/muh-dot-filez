@@ -1,0 +1,10 @@
+// tmux-like layout: one terminal pane with the tab bar at the bottom.
+// The status bar (help bar) is left out.
+layout {
+    pane
+    pane size=1 borderless=true {
+        plugin location="zellij:bars" {
+            role "tab-bar"
+        }
+    }
+}

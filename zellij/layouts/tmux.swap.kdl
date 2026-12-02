@@ -1,0 +1,38 @@
+// Swap layouts for tmux.kdl: stacked and half-stacked only.
+// The tab bar stays at the bottom and the status bar is left out.
+
+tab_template name="ui" {
+    children
+    pane size=1 borderless=true {
+        plugin location="zellij:bars" {
+            role "tab-bar"
+        }
+    }
+}
+
+swap_tiled_layout name="stacked" {
+    ui min_panes=4 {
+        pane stacked=true { children; }
+    }
+}
+
+swap_tiled_layout name="half-stacked" {
+    ui min_panes=5 {
+        pane split_direction="vertical" {
+            pane
+            pane stacked=true { children; }
+        }
+    }
+}
+
+// Fallback tiling, so Ctrl w o can leave the stack.
+// The main pane is on the left and the other panes are stacked on the right.
+// The tab bar counts as a pane, so min_panes=4 means 3 or more terminal panes.
+swap_tiled_layout name="tiled" {
+    ui min_panes=4 {
+        pane split_direction="vertical" {
+            pane
+            pane { children; }
+        }
+    }
+}
